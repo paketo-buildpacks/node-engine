@@ -222,40 +222,6 @@ api = "0.10"
 
   [[metadata.dependencies]]
     arch = "amd64"
-    checksum = "sha256:48cc0e21e048790e54c0cf5749c2725005313d652651c40b7a21feb9697aaf75"
-    cpe = "cpe:2.3:a:nodejs:node.js:24.22.2:*:*:*:*:*:*:*"
-    deprecation_date = "2028-04-30T00:00:00Z"
-    id = "node"
-    licenses = ["0BSD", "Apache-2.0", "Artistic-2.0", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Clear", "BSD-3-Clause-No-Military-License", "BSD-4-Clause", "BSD-Source-Code", "BlueOak-1.0.0", "CC0-1.0", "ECL-2.0", "ICU", "ISC", "JSON", "MIT", "MIT-0", "MIT-advertising", "MIT-feh", "Unicode-TOU", "Zlib", "deprecated_BSD-2-Clause-NetBSD"]
-    name = "Node Engine"
-    os = "linux"
-    purl = "pkg:generic/node@v24.22.2?checksum=48cc0e21e048790e54c0cf5749c2725005313d652651c40b7a21feb9697aaf75&download_url=https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-x64.tar.xz"
-    source = "https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-x64.tar.xz"
-    source-checksum = "sha256:48cc0e21e048790e54c0cf5749c2725005313d652651c40b7a21feb9697aaf75"
-    stacks = ["*"]
-    strip-components = 1
-    uri = "https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-x64.tar.xz"
-    version = "24.22.2"
-
-  [[metadata.dependencies]]
-    arch = "arm64"
-    checksum = "sha256:eb187837a2230d4047161ac0be008584e16b46f726e9c9490ee35dc6b17d9ba8"
-    cpe = "cpe:2.3:a:nodejs:node.js:24.22.2:*:*:*:*:*:*:*"
-    deprecation_date = "2028-04-30T00:00:00Z"
-    id = "node"
-    licenses = ["0BSD", "Apache-2.0", "Artistic-2.0", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Clear", "BSD-3-Clause-No-Military-License", "BSD-4-Clause", "BSD-Source-Code", "BlueOak-1.0.0", "CC0-1.0", "ECL-2.0", "ICU", "ISC", "JSON", "MIT", "MIT-0", "MIT-advertising", "MIT-feh", "Unicode-TOU", "Zlib", "deprecated_BSD-2-Clause-NetBSD"]
-    name = "Node Engine"
-    os = "linux"
-    purl = "pkg:generic/node@v24.22.2?checksum=eb187837a2230d4047161ac0be008584e16b46f726e9c9490ee35dc6b17d9ba8&download_url=https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-arm64.tar.xz"
-    source = "https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-arm64.tar.xz"
-    source-checksum = "sha256:eb187837a2230d4047161ac0be008584e16b46f726e9c9490ee35dc6b17d9ba8"
-    stacks = ["*"]
-    strip-components = 1
-    uri = "https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-arm64.tar.xz"
-    version = "24.22.2"
-
-  [[metadata.dependencies]]
-    arch = "amd64"
     checksum = "sha256:4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb"
     cpe = "cpe:2.3:a:nodejs:node.js:24.22.3:*:*:*:*:*:*:*"
     deprecation_date = "2028-04-30T00:00:00Z"
@@ -290,37 +256,37 @@ api = "0.10"
 
   [[metadata.dependencies]]
     arch = "amd64"
-    checksum = "sha256:d28a96af6c38596f6d9d97c0ee531c13d238d757742387d1928de822d959e997"
-    cpe = "cpe:2.3:a:nodejs:node.js:26.13.0:*:*:*:*:*:*:*"
-    deprecation_date = "2029-04-30T00:00:00Z"
+    checksum = "sha256:2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369"
+    cpe = "cpe:2.3:a:nodejs:node.js:24.23.0:*:*:*:*:*:*:*"
+    deprecation_date = "2028-04-30T00:00:00Z"
     id = "node"
     licenses = ["0BSD", "Apache-2.0", "Artistic-2.0", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Clear", "BSD-3-Clause-No-Military-License", "BSD-4-Clause", "BSD-Source-Code", "BlueOak-1.0.0", "CC0-1.0", "ECL-2.0", "ICU", "ISC", "JSON", "MIT", "MIT-0", "MIT-advertising", "MIT-feh", "Unicode-TOU", "Zlib", "deprecated_BSD-2-Clause-NetBSD"]
     name = "Node Engine"
     os = "linux"
-    purl = "pkg:generic/node@v26.13.0?checksum=d28a96af6c38596f6d9d97c0ee531c13d238d757742387d1928de822d959e997&download_url=https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-x64.tar.xz"
-    source = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-x64.tar.xz"
-    source-checksum = "sha256:d28a96af6c38596f6d9d97c0ee531c13d238d757742387d1928de822d959e997"
+    purl = "pkg:generic/node@v24.23.0?checksum=2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369&download_url=https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz"
+    source = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz"
+    source-checksum = "sha256:2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369"
     stacks = ["*"]
     strip-components = 1
-    uri = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-x64.tar.xz"
-    version = "26.13.0"
+    uri = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz"
+    version = "24.23.0"
 
   [[metadata.dependencies]]
     arch = "arm64"
-    checksum = "sha256:406fe3fbde1c054adff8b297c16fdb5af6659db327c1ac8acd46b56ef1af9a92"
-    cpe = "cpe:2.3:a:nodejs:node.js:26.13.0:*:*:*:*:*:*:*"
-    deprecation_date = "2029-04-30T00:00:00Z"
+    checksum = "sha256:2887a787e600588c0bac69748f8544b5627aff1e6957634225e6f59940297d7b"
+    cpe = "cpe:2.3:a:nodejs:node.js:24.23.0:*:*:*:*:*:*:*"
+    deprecation_date = "2028-04-30T00:00:00Z"
     id = "node"
     licenses = ["0BSD", "Apache-2.0", "Artistic-2.0", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Clear", "BSD-3-Clause-No-Military-License", "BSD-4-Clause", "BSD-Source-Code", "BlueOak-1.0.0", "CC0-1.0", "ECL-2.0", "ICU", "ISC", "JSON", "MIT", "MIT-0", "MIT-advertising", "MIT-feh", "Unicode-TOU", "Zlib", "deprecated_BSD-2-Clause-NetBSD"]
     name = "Node Engine"
     os = "linux"
-    purl = "pkg:generic/node@v26.13.0?checksum=406fe3fbde1c054adff8b297c16fdb5af6659db327c1ac8acd46b56ef1af9a92&download_url=https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-arm64.tar.xz"
-    source = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-arm64.tar.xz"
-    source-checksum = "sha256:406fe3fbde1c054adff8b297c16fdb5af6659db327c1ac8acd46b56ef1af9a92"
+    purl = "pkg:generic/node@v24.23.0?checksum=2887a787e600588c0bac69748f8544b5627aff1e6957634225e6f59940297d7b&download_url=https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-arm64.tar.xz"
+    source = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-arm64.tar.xz"
+    source-checksum = "sha256:2887a787e600588c0bac69748f8544b5627aff1e6957634225e6f59940297d7b"
     stacks = ["*"]
     strip-components = 1
-    uri = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-arm64.tar.xz"
-    version = "26.13.0"
+    uri = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-arm64.tar.xz"
+    version = "24.23.0"
 
   [[metadata.dependencies]]
     arch = "amd64"
@@ -355,6 +321,40 @@ api = "0.10"
     strip-components = 1
     uri = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-linux-arm64.tar.xz"
     version = "26.13.1"
+
+  [[metadata.dependencies]]
+    arch = "amd64"
+    checksum = "sha256:9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1"
+    cpe = "cpe:2.3:a:nodejs:node.js:26.14.0:*:*:*:*:*:*:*"
+    deprecation_date = "2029-04-30T00:00:00Z"
+    id = "node"
+    licenses = ["0BSD", "Apache-2.0", "Artistic-2.0", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Clear", "BSD-3-Clause-No-Military-License", "BSD-4-Clause", "BSD-Source-Code", "BlueOak-1.0.0", "CC0-1.0", "ECL-2.0", "ICU", "ISC", "JSON", "MIT", "MIT-0", "MIT-advertising", "MIT-feh", "Unicode-TOU", "Zlib", "deprecated_BSD-2-Clause-NetBSD"]
+    name = "Node Engine"
+    os = "linux"
+    purl = "pkg:generic/node@v26.14.0?checksum=9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1&download_url=https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz"
+    source = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz"
+    source-checksum = "sha256:9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1"
+    stacks = ["*"]
+    strip-components = 1
+    uri = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz"
+    version = "26.14.0"
+
+  [[metadata.dependencies]]
+    arch = "arm64"
+    checksum = "sha256:99064162db575e6a4cf77a6c34ea278b41d535808078766ec6ebd833915e872b"
+    cpe = "cpe:2.3:a:nodejs:node.js:26.14.0:*:*:*:*:*:*:*"
+    deprecation_date = "2029-04-30T00:00:00Z"
+    id = "node"
+    licenses = ["0BSD", "Apache-2.0", "Artistic-2.0", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Clear", "BSD-3-Clause-No-Military-License", "BSD-4-Clause", "BSD-Source-Code", "BlueOak-1.0.0", "CC0-1.0", "ECL-2.0", "ICU", "ISC", "JSON", "MIT", "MIT-0", "MIT-advertising", "MIT-feh", "Unicode-TOU", "Zlib", "deprecated_BSD-2-Clause-NetBSD"]
+    name = "Node Engine"
+    os = "linux"
+    purl = "pkg:generic/node@v26.14.0?checksum=99064162db575e6a4cf77a6c34ea278b41d535808078766ec6ebd833915e872b&download_url=https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.xz"
+    source = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.xz"
+    source-checksum = "sha256:99064162db575e6a4cf77a6c34ea278b41d535808078766ec6ebd833915e872b"
+    stacks = ["*"]
+    strip-components = 1
+    uri = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.xz"
+    version = "26.14.0"
 
   [[metadata.dependency-constraints]]
     constraint = "18.*"
