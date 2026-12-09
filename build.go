@@ -11,6 +11,7 @@ import (
 	"github.com/paketo-buildpacks/packit/v2"
 	"github.com/paketo-buildpacks/packit/v2/cargo"
 	"github.com/paketo-buildpacks/packit/v2/chronos"
+	"github.com/paketo-buildpacks/packit/v2/fs"
 	"github.com/paketo-buildpacks/packit/v2/postal"
 	"github.com/paketo-buildpacks/packit/v2/sbom"
 	"github.com/paketo-buildpacks/packit/v2/scribe"
@@ -61,6 +62,7 @@ func Build(entryResolver EntryResolver, dependencyManager DependencyManager, sbo
 
 		var buildMetadata = packit.BuildMetadata{}
 		var launchMetadata = packit.LaunchMetadata{}
+		var extraLayers []packit.Layer
 		nodeLayer, err := context.Layers.Get(Node)
 		if err != nil {
 			return packit.BuildResult{}, err
@@ -108,6 +110,29 @@ func Build(entryResolver EntryResolver, dependencyManager DependencyManager, sbo
 
 			launch, build := entryResolver.MergeLayerTypes("node", context.Plan.Entries)
 
+			excludeBundledNpm, err := checkExcludeBundledNpm()
+			if err != nil {
+				return packit.BuildResult{}, err
+			}
+
+			var npmLayer packit.Layer
+			var npmBuild, npmLaunch bool
+			npmLayerExists, err := fs.Exists(filepath.Join(context.Layers.Path, NpmLayerName))
+			if err != nil {
+				return packit.BuildResult{}, err
+			}
+			if excludeBundledNpm || npmLayerExists {
+				npmLayer, err = context.Layers.Get(NpmLayerName)
+				if err != nil {
+					return packit.BuildResult{}, err
+				}
+			}
+			if excludeBundledNpm {
+				npmLaunchRequired, npmBuildRequired := entryResolver.MergeLayerTypes(Npm, context.Plan.Entries)
+				npmBuild, npmLaunch = NpmLayerTypes(build, npmBuildRequired, npmLaunchRequired, os.Getenv("BP_NPM_VERSION") != "")
+			}
+			useNpmLayer := excludeBundledNpm && (npmBuild || npmLaunch)
+
 			if build {
 				buildMetadata = packit.BuildMetadata{BOM: legacySBOM}
 			}
@@ -116,13 +141,19 @@ func Build(entryResolver EntryResolver, dependencyManager DependencyManager, sbo
 				launchMetadata = packit.LaunchMetadata{BOM: legacySBOM}
 			}
 
-			if IsLayerReusable(nodeLayer, dependency.Checksum, build, launch, logger) {
+			if IsLayerReusable(nodeLayer, dependency.Checksum, build, launch, logger) &&
+				IsNpmLayerReusable(nodeLayer, npmLayer, dependency.Checksum, excludeBundledNpm, npmBuild, npmLaunch) {
 				logger.Process("Reusing cached layer %s", nodeLayer.Path)
 				logger.Break()
 
 				nodeLayer.Launch, nodeLayer.Build, nodeLayer.Cache = launch, build, build
+				layers := []packit.Layer{nodeLayer}
+				if useNpmLayer {
+					npmLayer.Launch, npmLayer.Build, npmLayer.Cache = npmLaunch, npmBuild, npmBuild
+					layers = append(layers, npmLayer)
+				}
 				return packit.BuildResult{
-					Layers: []packit.Layer{nodeLayer},
+					Layers: layers,
 					Build:  buildMetadata,
 					Launch: launchMetadata,
 				}, nil
@@ -153,6 +184,39 @@ func Build(entryResolver EntryResolver, dependencyManager DependencyManager, sbo
 
 			logger.Action("Completed in %s", duration.Round(time.Millisecond))
 			logger.Break()
+
+			if excludeBundledNpm || npmLayerExists {
+				npmLayer, err = npmLayer.Reset()
+				if err != nil {
+					return packit.BuildResult{}, err
+				}
+			}
+			if excludeBundledNpm {
+				nodeLayer.Metadata[ExcludeBundledNpmKey] = true
+				if useNpmLayer {
+					logger.Subprocess("Moving bundled npm to layer %s (build: %t, launch: %t)", npmLayer.Path, npmBuild, npmLaunch)
+					err = MoveBundledNpm(nodeLayer.Path, npmLayer.Path)
+					if err != nil {
+						return packit.BuildResult{}, err
+					}
+					npmLayer.Launch, npmLayer.Build, npmLayer.Cache = npmLaunch, npmBuild, npmBuild
+					npmLayer.Metadata = map[string]interface{}{
+						DepKey:    dependency.Checksum,
+						BuildKey:  npmBuild,
+						LaunchKey: npmLaunch,
+					}
+				} else {
+					logger.Subprocess("Removing bundled npm, not required at build or launch")
+					err = RemoveBundledNpm(nodeLayer.Path)
+					if err != nil {
+						return packit.BuildResult{}, err
+					}
+				}
+				logger.Break()
+			}
+			if excludeBundledNpm || npmLayerExists {
+				extraLayers = append(extraLayers, npmLayer)
+			}
 
 			if sbomDisabled {
 				logger.Subprocess("Skipping SBOM generation for Node Engine")
@@ -209,7 +273,7 @@ func Build(entryResolver EntryResolver, dependencyManager DependencyManager, sbo
 		logger.Break()
 
 		return packit.BuildResult{
-			Layers: []packit.Layer{nodeLayer},
+			Layers: append([]packit.Layer{nodeLayer}, extraLayers...),
 			Build:  buildMetadata,
 			Launch: launchMetadata,
 		}, nil
