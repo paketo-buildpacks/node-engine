@@ -258,15 +258,15 @@ func testSimple(t *testing.T, context spec.G, it spec.S) {
 					fmt.Sprintf("%s 1.2.3", settings.Buildpack.Name),
 					"  Resolving Node Engine version",
 					"    Candidate version sources (in priority order):",
-					"      .node-version -> \"24.*\"",
+					"      .node-version -> \"26.*\"",
 					"      <unknown>     -> \"\"",
 				))
 				Expect(logs).To(ContainLines(
-					MatchRegexp(`    Selected Node Engine version \(using \.node-version\): 24\.\d+\.\d+`),
+					MatchRegexp(`    Selected Node Engine version \(using \.node-version\): 26\.\d+\.\d+`),
 				))
 				Expect(logs).To(ContainLines(
 					"  Executing build process",
-					MatchRegexp(`    Installing Node Engine 24\.\d+\.\d+`),
+					MatchRegexp(`    Installing Node Engine 26\.\d+\.\d+`),
 					MatchRegexp(`      Completed in \d+(\.\d+)?`),
 				))
 				Expect(logs).To(ContainLines(
@@ -344,15 +344,15 @@ func testSimple(t *testing.T, context spec.G, it spec.S) {
 					fmt.Sprintf("%s 1.2.3", settings.Buildpack.Name),
 					"  Resolving Node Engine version",
 					"    Candidate version sources (in priority order):",
-					"      .nvmrc    -> \"24.*\"",
+					"      .nvmrc    -> \"26.*\"",
 					"      <unknown> -> \"\"",
 				))
 				Expect(logs).To(ContainLines(
-					MatchRegexp(`    Selected Node Engine version \(using \.nvmrc\): 24\.\d+\.\d+`),
+					MatchRegexp(`    Selected Node Engine version \(using \.nvmrc\): 26\.\d+\.\d+`),
 				))
 				Expect(logs).To(ContainLines(
 					"  Executing build process",
-					MatchRegexp(`    Installing Node Engine 24\.\d+\.\d+`),
+					MatchRegexp(`    Installing Node Engine 26\.\d+\.\d+`),
 					MatchRegexp(`      Completed in \d+(\.\d+)?`),
 				))
 				Expect(logs).To(ContainLines(
