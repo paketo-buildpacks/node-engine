@@ -139,6 +139,35 @@ file](https://github.com/buildpacks/spec/blob/main/extensions/project-descriptor
 $BP_NODE_OPTIMIZE_MEMORY="true"
 ```
 
+### Excluding the npm bundled with Node.js
+
+The Node.js distribution includes its own copy of npm. It is part of the `node`
+layer, so it is in the app image whenever Node.js is, even if the app does not
+use npm (for example, Yarn apps). To keep it out of the app image, set the
+`BP_NODE_EXCLUDE_BUNDLED_NPM` environment variable at build time either
+directly (ex. `pack build my-app --env BP_NODE_EXCLUDE_BUNDLED_NPM=true`) or
+through a [`project.toml`
+file](https://github.com/buildpacks/spec/blob/main/extensions/project-descriptor.md).
+
+```shell
+$BP_NODE_EXCLUDE_BUNDLED_NPM="true"
+```
+
+When set, the buildpack moves the bundled npm (`lib/node_modules/npm`,
+`bin/npm` and `bin/npx`) into a separate `npm` layer:
+
+- The layer is available at build time, so buildpacks that run npm while
+  building the app (such as `npm-install` and `node-run-script`) keep working.
+- The layer is only part of the app image if a buildpack requires `npm` at
+  launch (such as `npm-start`) and `$BP_NPM_VERSION` is not set. If you need npm
+  at runtime, set `$BP_NPM_VERSION` in the
+  [`npm-install` buildpack](https://github.com/paketo-buildpacks/npm-install#configuration),
+  which installs that npm version into the app's `node_modules`.
+- If nothing requires npm at build time or launch time, the bundled npm is
+  removed.
+
+When the variable is not set, the buildpack behaves as before.
+
 ### Specifying a project path
 
 To specify a project subdirectory to be used as the root of the app, please use
